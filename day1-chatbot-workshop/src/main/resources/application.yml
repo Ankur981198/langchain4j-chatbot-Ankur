@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: langchain4j-chatbot
+
+chatbot:
+  gemini:
+    api-key: ${GEMINI_API_KEY:missing-gemini-api-key}
+    model-name: ${GEMINI_MODEL:gemini-2.5-flash}
+  defaults:
+    conversation-id: default
+    temperature: 0.2
+    max-tokens: 350
+  limits:
+    max-message-length: 2000
+    min-max-tokens: 32
+    max-max-tokens: 1200

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LangChain4j Chatbot</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="app-shell">
+    <section class="chat-panel" aria-label="Chat">
+        <header class="top-bar">
+            <div>
+                <p class="eyebrow">Enterprise Agentic AI</p>
+                <h1>LangChain4j Chatbot</h1>
+            </div>
+            <div class="status" id="status">Ready</div>
+        </header>
+
+        <div class="messages" id="messages" aria-live="polite">
+            <article class="message assistant">
+                <div class="bubble">Hello. Ask me a real-world question, a product SKU question, or an order calculation.</div>
+            </article>
+        </div>
+
+        <form class="composer" id="chat-form">
+            <textarea id="message" name="message" rows="3" placeholder="Type your message" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <aside class="settings-panel" aria-label="Model settings">
+        <div class="field">
+            <label for="conversationId">Conversation</label>
+            <input id="conversationId" value="demo" autocomplete="off">
+        </div>
+
+        <div class="field">
+            <label for="temperature">Temperature <span id="temperatureValue">0.2</span></label>
+            <input id="temperature" type="range" min="0" max="2" step="0.1" value="0.2">
+        </div>
+
+        <div class="field">
+            <label for="maxTokens">Max tokens</label>
+            <input id="maxTokens" type="number" min="32" max="1200" value="350">
+        </div>
+
+        <label class="toggle">
+            <input id="simulateFailure" type="checkbox">
+            <span>Simulate failure</span>
+        </label>
+
+        <div class="tool-log">
+            <h2>Tool Calls</h2>
+            <div id="toolCalls" class="empty">No tool calls yet.</div>
+        </div>
+    </aside>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
